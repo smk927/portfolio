@@ -65,25 +65,42 @@ var siteIstotope = function() {
   		var i = 0;
 			revealImg.each(function() {
 
+				var isProjectCard = $(this).hasClass('project-card');
 				var cover = $(this).find('.cover'),
 					revealContent = $(this).find('.reveal-content'),
 					img = $(this).find('.reveal-content img');
 
+				if (isProjectCard) {
+					new ScrollMagic.Scene({
+						triggerElement: this,
+						duration: "0%",
+						reverse: false,
+						offset: -300,
+					})
+					.on('enter', function() {
+						TweenMax.to(cover, 1, { marginLeft: '0', ease: Expo.easeInOut, onComplete: function() {
+							TweenMax.set(revealContent, { autoAlpha: 1 });
+							TweenMax.to(cover, 1, { marginLeft: '102%', ease: Expo.easeInOut });
+						} });
+					})
+					.addTo(controller);
+					i++;
+					return;
+				}
 
 				var tl2 = new TimelineMax();
 
-
-				setTimeout(function() {
-
+				var addRevealAnimation = function() {
 					tl2
-						tl2.set(img, {  scale: '2.0', autoAlpha: 1, })
-						.to(cover, 1, { marginLeft: '0', ease:Expo.easeInOut, onComplete() {
+						.set(img, { scale: '2.0', autoAlpha: 1 })
+						.to(cover, 1, { marginLeft: '0', ease: Expo.easeInOut, onComplete() {
 							tl2.set(revealContent, { autoAlpha: 1 });
-							tl2.to(cover, 1, { marginLeft: '102%', ease:Expo.easeInOut });
-							tl2.to(img, 2, { scale: '1.0', ease:Expo.easeOut }, '-=1.5');
-						} } )
+							tl2.to(cover, 1, { marginLeft: '102%', ease: Expo.easeInOut });
+							tl2.to(img, 2, { scale: '1.0', ease: Expo.easeOut }, '-=1.5');
+						} });
+				};
 
-				}, i * 700);
+				setTimeout(addRevealAnimation, i * 700);
 
 				
 
